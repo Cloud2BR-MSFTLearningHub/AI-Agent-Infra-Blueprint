@@ -34,4 +34,4 @@ flowchart LR
 | Recovery | Document restore, rebuild, key rotation, and incident procedures; test them regularly. |
 
 !!! note
-    For current implementation guidance, consult [Azure AI Foundry documentation](https://learn.microsoft.com/azure/ai-services/agents/), [Azure OpenAI RBAC guidance](https://learn.microsoft.com/azure/ai-services/openai/how-to/role-based-access-control), and your organization's security and compliance standards.
+    For current implementation guidance, consult [Azure AI Foundry documentation](https://learn.microsoft.com/en-us/azure/foundry/agents/overview), [Azure OpenAI RBAC guidance](https://learn.microsoft.com/azure/ai-services/openai/how-to/role-based-access-control), and your organization's security and compliance standards.
