@@ -5,7 +5,7 @@ Costa Rica
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
 [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
 
-Last updated: 2025-07-17
+Last updated: 2026-12-06
 
 ----------
 
@@ -15,10 +15,13 @@ Last updated: 2025-07-17
   <img src="https://github.com/user-attachments/assets/d8b5e322-c601-4043-a35f-3b3b62cbf080" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
 </div>
 
+> [!IMPORTANT]
+> This sample uses a **classic hub-based project**, not the newer Foundry resource/project model. Some newer capabilities require a Foundry project; see [project migration guidance](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/migrate-project) and [agent migration guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate). The templates do not create project connections, model deployments, a search index, or an agent.
+
 ## Prerequisites
 
 - An `Azure subscription is required`. All other resources, including instructions for creating a Resource Group, are provided in this workshop.
-- `Contributor role assigned or any custom role that allows`: access to manage all resources, and the ability to deploy resources within subscription.
+- Permission to create the resources and `Microsoft.Authorization/roleAssignments/write` at the intended scope. Contributor alone cannot create role assignments. The template's `azuread_user.current` lookup expects a user identity and may fail for service-principal authentication.
 - Please ensure that:
   - [Terraform is installed on your local machine](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
   - [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) to work with both Terraform and Azure commands.
@@ -55,10 +58,10 @@ az ad user list --query "[].{Name:displayName, ObjectId:id, Email:userPrincipalN
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/c3f57b8c-025b-4784-9de6-d943311d9b04" />
 
-Here is an example value for `admin_principal_id` which is Object ID you retrieved.
+Here is an example value for `developer_principal_id` which is Object ID you retrieved.
 
 ```hcl
-admin_principal_id = "12345678-1234-1234-1234-1234567890ab"
+developer_principal_id = "12345678-1234-1234-1234-1234567890ab"
 ```
 
 ## How to execute it 
@@ -73,7 +76,7 @@ graph TD;
 ```
 
 > [!IMPORTANT]
-> Please modify `terraform.tfvars` with your information, then run the following flow. If you need more visual guidance, please check the video that illustrates the provisioning steps. 
+> Create an untracked `local.tfvars` containing all required variables from `variables.tf`, then run the following flow. The repository's example `terraform.tfvars` is tracked; avoid committing environment-specific values. See the [complete variable example](../docs/terraform-deployment.md). If you need more visual guidance, please check the video that illustrates the provisioning steps. 
 
 1. **Login to Azure**: This command logs you into your Azure account. It opens a browser window where you can enter your Azure credentials. Once logged in, you can manage your Azure resources from the command line.
 
@@ -104,7 +107,7 @@ graph TD;
    - **Review**: Creates an execution plan, showing what actions Terraform will take to achieve the desired state defined in your configuration files. It uses the variable values specified in `terraform.tfvars`.
 
         ```sh
-        terraform plan -var-file terraform.tfvars
+        terraform plan -var-file local.tfvars
         ```
 
         > At the end, you will see a message in green if everything was executed successfully: 
@@ -114,7 +117,7 @@ graph TD;
    - **Order Now**: Applies the changes required to reach the desired state of the configuration. It prompts for confirmation before making any changes. It also uses the variable values specified in `terraform.tfvars`.
 
         ```sh
-        terraform apply -var-file terraform.tfvars
+        terraform apply -var-file local.tfvars
         ```
 
         > At the end, you will see a message in green if everything was executed successfully: 
@@ -124,7 +127,7 @@ graph TD;
    - **Remove**: Destroys the infrastructure managed by Terraform. It prompts for confirmation before deleting any resources. It also uses the variable values specified in `terraform.tfvars`.
     
         ```sh
-        terraform destroy -var-file terraform.tfvars
+        terraform destroy -var-file local.tfvars
         ```
 
         > At the end, you will see a message in green if everything was executed successfully: 

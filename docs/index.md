@@ -2,6 +2,9 @@
 
 This demonstration provisions the Azure foundation for a generative AI agent using Azure AI Foundry, Azure OpenAI, Azure AI Search, Key Vault, and Storage. It is a Terraform blueprint for learning and experimentation, not a production-ready network design.
 
+!!! warning
+    This sample uses a **classic hub-based project**, not the newer Foundry resource/project model. Some newer capabilities require a Foundry project; see [project migration guidance](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/migrate-project) and [agent migration guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate). Connections, model deployments, the search index, and agent code are not provisioned by this template.
+
 !!! danger
     This implementation is configured for a public network demonstration. Before any production use, redesign access, identity, data protection, monitoring, cost controls, and disaster recovery for your organization's requirements.
 
@@ -10,8 +13,8 @@ This demonstration provisions the Azure foundation for a generative AI agent usi
 ```mermaid
 flowchart LR
   A[Application or agent client] --> P[Azure AI Foundry project]
-  P --> O[Azure OpenAI models]
-  P --> S[Azure AI Search]
+  P -. Optional manual connection .-> O[Azure OpenAI account]
+  P -. Optional manual connection .-> S[Azure AI Search]
   P --> K[Key Vault]
   P --> ST[Storage account]
   H[AI Foundry hub] --> P
@@ -33,7 +36,7 @@ flowchart LR
 
 ## Prerequisites
 
-- An Azure subscription and permissions to create resources in the intended scope.
+- An Azure subscription and permissions to create resources and role assignments in the intended scope. Contributor alone cannot create role assignments.
 - [Terraform](https://developer.hashicorp.com/terraform/install) 1.8 or later and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
 - Appropriate object IDs for the Azure AI Developer and Cognitive Services OpenAI User role assignments.
 

@@ -1,6 +1,8 @@
 # Architecture and access
 
-The blueprint creates an Azure AI Foundry hub and project, then connects that project to Azure OpenAI and Azure AI Search while supplying supporting Key Vault and Storage resources. Terraform also assigns the principal IDs supplied as variables to the roles used by the demonstration.
+The blueprint creates a classic hub and project, Azure OpenAI and Azure AI Search resources, plus supporting Key Vault and Storage resources. It does not create project connections, models, a search index, or an agent. Terraform also assigns the supplied principal IDs to the demonstration roles.
+
+This sample uses a **classic hub-based project**, not the newer Foundry resource/project model. Some newer capabilities require a Foundry project; see [project migration guidance](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/migrate-project) and [agent migration guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate).
 
 ![Blueprint resource overview](assets/images/architecture-overview.png){ loading=lazy }
 
@@ -17,8 +19,8 @@ flowchart TB
   SA --> HUB
   KV --> HUB
   HUB --> PROJECT[AI Foundry project]
-  PROJECT --> AOAI
-  PROJECT --> SEARCH
+  PROJECT -. Optional manual connection .-> AOAI
+  PROJECT -. Optional manual connection .-> SEARCH
 ```
 
 | Resource | Purpose in this blueprint |
@@ -39,7 +41,7 @@ The Terraform configuration creates role assignments at the resource-group scope
 | `Cognitive Services OpenAI User` | Allows the configured OpenAI user principal to use Azure OpenAI. |
 
 !!! warning
-    Confirm the correct principal type and least-privilege scope before applying. This demo uses resource-group scope; production implementations often need more deliberate role boundaries and managed identities.
+    Creating role assignments requires `Microsoft.Authorization/roleAssignments/write`; Contributor alone is insufficient. Confirm the correct principal type and least-privilege scope before applying. This demo uses resource-group scope; production implementations often need more deliberate role boundaries and managed identities.
 
 ## Post-provisioning actions
 

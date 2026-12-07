@@ -5,7 +5,7 @@ Costa Rica
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
 [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
 
-Last updated: 2025-10-03
+Last updated: 2026-12-06
 
 ----------
 
@@ -32,6 +32,9 @@ flowchart LR
 > - Then comes `machine learning`. At this stage, we’re not reinventing the math, we’re `leveraging powerful packages built on deep statistical and mathematical foundations.` These tools let us `automate smarter processes, like reviewing claims with predictive analytics. You’re not just coding anymore; you’re building systems that learn and adapt.`
 > - `LLMs`. This is what most people mean when they say `AI.` Think of `yourself as the architect, and the LLM as your strategic engine. You can plug into it via an API, a key, or through integrated services. It’s not just about automation, it’s about reasoning, understanding, and generating human-like responses.`
 > - And finally, `agents`. These are LLMs with the `ability to act`. They don’t just respond, `they take initiative. They can create code, trigger workflows, make decisions, interact with tools, with other agents. It’s where intelligence meets execution`
+
+> [!IMPORTANT]
+> This sample uses a **classic hub-based project**, not the newer Foundry resource/project model. Some newer capabilities require a Foundry project; see [project migration guidance](https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/migrate-project) and [agent migration guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate). Terraform provisions resources only: it does not create project connections, model deployments, a search index, or an agent.
 
 > [!TIP]
 > Please `clone/download` this repository to use this configuration as a blueprint.
@@ -74,9 +77,7 @@ From [Ignite 2024: Announcing the Azure AI Foundry SDK](https://techcommunity.mi
 </div>
 
 1. **Azure AI Foundry** `Hub and Project`
-2. **Azure AI Foundry connections** (`using key or Entra authentication`)
-    - Azure `Open AI` service
-    - Azure `AI search` service
+2. **Connections**: Configure the Azure OpenAI and Azure AI Search connections separately if your chosen project and agent approach require them; the Terraform does not create these connections.
 3. **Azure Infrastructure Components:**
     - **Azure Key Vault**: Securely store and manage secrets, keys, and certificates.
     - **Azure Storage Account**: Provides a scalable storage solution for AI-related data.
@@ -85,8 +86,8 @@ From [Ignite 2024: Announcing the Azure AI Foundry SDK](https://techcommunity.mi
     - `Azure AI Developer` permission for AI project/resource group level.
     - `Cognitive Services OpenAI User` permission at resource group level.
 5. **Post-Provisioning Steps**:
-    - **Deploy GPT-4o-mini** (or `any GPT model of your choice`) 🡢 `AFTER provisioning Azure Open AI`.
-    - **Deploy text-embedding-ada-002** 🡢 `AFTER provisioning Azure Open AI` using the appropriate model deployment approach.
+    - **Deploy GPT-4o-mini** (or another model supported by your chosen region, quota, and agent approach) 🡢 `AFTER provisioning Azure Open AI`.
+    - **Deploy a supported embedding model if needed** 🡢 `AFTER provisioning Azure Open AI` using the appropriate model deployment approach.
     - **Create Azure AI Search Index** 🡢 `AFTER provisioning Azure AI Search`.
 
 ## Important Considerations for Production Environment
@@ -110,7 +111,7 @@ From [Ignite 2024: Announcing the Azure AI Foundry SDK](https://techcommunity.mi
 
   > Ensure that you implement appropriate security measures when deploying this solution in a production environment. This includes: <br/>
   >
-  > - Securing Access: Use Azure Entra ID (formerly known as Azure Active Directory or Azure AD) for authentication and role-based access control (RBAC) to manage permissions. <br/>
+  > - Securing Access: Use Microsoft Entra ID (formerly Azure Active Directory) for authentication and role-based access control (RBAC) to manage permissions. <br/>
   > - Managing Secrets: Store sensitive information such as connection strings and API keys in Azure Key Vault. <br/>
   > - Data Encryption: Enable encryption for data at rest and in transit to protect sensitive information.
 
