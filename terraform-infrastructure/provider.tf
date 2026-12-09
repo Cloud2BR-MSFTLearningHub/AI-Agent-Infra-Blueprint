@@ -7,8 +7,8 @@ terraform {
   # Specify the required provider and its version
   required_providers {
     azurerm = {
-      source  = "hashicorp/azurerm"  # Source of the AzureRM provider
-      version = "~> 4.30.0"          # Version of the AzureRM provider
+      source  = "hashicorp/azurerm" # Source of the AzureRM provider
+      version = "~> 4.30.0"         # Version of the AzureRM provider
     }
     azuread = {
       source  = "hashicorp/azuread"
@@ -18,8 +18,8 @@ terraform {
 }
 
 provider "azurerm" {
-  features {}                        # Enable all features for the AzureRM provider
-  subscription_id = var.subscription_id  # Add your subscription ID here
+  features {}                           # Enable all features for the AzureRM provider
+  subscription_id = var.subscription_id # Add your subscription ID here
 }
 
 provider "azuread" {
